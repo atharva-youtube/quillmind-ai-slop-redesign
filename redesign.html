@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quillmind · One brief. Every channel.</title>
+  <meta name="description" content="Quillmind is the writing partner for marketing and content teams. One brief, every channel, always in your voice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --snow: #F7FAF8;
+      --ink: #0E2A20;
+      --evergreen: #136F4B;
+      --lichen: #B8E3C8;
+      --glacier: #E7F1EC;
+      --stone: #5B6B64;
+      --mint: #8FD1AB;
+      --mid: #4FA27A;
+      --gold: #E8C46A;
+      --rust: #8A5A44;
+      --muted: #7E8E87;
+      --body: #33433C;
+      --line: #DCE7E1;
+      --pricing-bg: #EEF5F1;
+
+      --btn-green: linear-gradient(180deg, #1C8459 0%, #136F4B 55%, #0F5F40 100%);
+      --btn-green-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -2px 3px rgba(0,0,0,.14), 0 1px 2px rgba(14,42,32,.22), 0 10px 20px -8px rgba(14,42,32,.50);
+      --btn-light: linear-gradient(180deg, #FFFFFF 0%, #EBF1ED 100%);
+      --btn-light-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(14,42,32,.10), 0 8px 18px -8px rgba(14,42,32,.28);
+
+      --gutter: 80px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--snow);
+      color: var(--ink);
+      font-family: "Parkinsans", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3, blockquote, figure, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    svg { display: block; flex-shrink: 0; }
+
+    .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: var(--gutter); }
+
+    /* Textured shine on key words */
+    .shine, .shine-mint {
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .shine { background-image: url("design-assets/shine-green-v2.png"); }
+    .shine-mint { background-image: url("design-assets/shine-mint-v2.png"); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font: 500 17px/22px "Parkinsans", system-ui, sans-serif;
+      border: 1px solid transparent; border-radius: 16px;
+      padding: 17px 26px; cursor: pointer; white-space: nowrap;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 3px; }
+    .btn-green { color: #fff; background-image: var(--btn-green); border-color: #0E5A3D; box-shadow: var(--btn-green-shadow); }
+    .btn-green:hover { filter: brightness(1.06); }
+    .btn-light { color: var(--ink); background-image: var(--btn-light); border-color: #D3DFD8; box-shadow: var(--btn-light-shadow); padding-inline: 24px; }
+    .btn-sm { font-size: 15px; line-height: 18px; padding: 11px 18px; border-radius: 12px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding-bottom: 100px; }
+    .hero-aura {
+      position: absolute; inset: 0 0 auto 0; height: 900px; pointer-events: none;
+      background: url("design-assets/hero-aurora-dither.png") center top / 100% 900px no-repeat;
+      min-width: 1440px; left: 50%; transform: translateX(-50%); width: 100%;
+    }
+    .aura-stage { position: absolute; top: 0; left: 50%; width: 1440px; height: 900px; margin-left: -720px; clip-path: inset(0 -100vw); pointer-events: none; }
+    .blob { position: absolute; border-radius: 999px; }
+    .hero-fade { position: absolute; left: 0; right: 0; top: 700px; height: 200px; background: linear-gradient(180deg, rgba(247,250,248,0) 0%, rgba(247,250,248,.85) 70%, var(--snow) 100%); pointer-events: none; }
+
+    .nav { position: relative; height: 88px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-left { display: flex; align-items: center; gap: 56px; }
+    .brand { display: flex; align-items: center; gap: 6px; font-size: 23px; font-weight: 600; letter-spacing: -0.025em; line-height: 28px; }
+    .nav-links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; line-height: 18px; }
+    .nav-links a { transition: color .15s; }
+    .nav-links a:hover { color: var(--evergreen); }
+    .nav-actions { display: flex; gap: 12px; }
+
+    .hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 56px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .announce { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 18px; color: var(--body); }
+    .announce .arrow { color: var(--evergreen); font-weight: 500; }
+    .flag { display: flex; align-items: center; transform: rotate(-2deg); }
+    .flag-body { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px 0 10px; background: var(--evergreen); border-radius: 5px 0 0 5px; box-shadow: inset 0 1px 0 rgba(255,255,255,.22); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .12em; line-height: 16px; text-transform: uppercase; }
+    .flag-body i { width: 4px; height: 4px; border-radius: 999px; background: var(--lichen); }
+    .hero h1 { font-size: 92px; line-height: 94px; font-weight: 600; letter-spacing: -0.04em; }
+    .hero-sub { max-width: 680px; font-size: 20px; line-height: 31px; color: var(--stone); }
+    .hero-ctas { position: relative; display: flex; justify-content: center; gap: 16px; padding-top: 36px; }
+    .play { width: 24px; height: 24px; border-radius: 999px; background: var(--evergreen); display: grid; place-items: center; }
+
+    .hero-cards { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 20px; padding-top: 52px; }
+    .pcard { width: 290px; height: 206px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: inset 0 1px 0 #fff, 0 24px 48px -28px rgba(14,42,32,.35); }
+    .pcard.low { margin-top: 88px; }
+    .pcard-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; line-height: 16px; color: var(--stone); }
+    .pcard-meta b { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .pcard h3 { font-size: 20px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }
+    .pcard p { font-size: 14px; line-height: 21px; color: var(--stone); }
+    .pcard.green { background: var(--evergreen); border-color: var(--evergreen); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 24px 48px -24px rgba(14,42,32,.45); }
+    .pcard.green .pcard-meta { color: var(--lichen); }
+    .pcard.green h3 { color: #fff; }
+    .pcard.green p { color: #D6EEDF; }
+
+    /* ---------- Logos ---------- */
+    .logos { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 24px; padding-bottom: 112px; }
+    .logos-caption { font-size: 15px; line-height: 18px; color: var(--stone); }
+    .logo-row { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-inline: 40px; color: var(--muted); font-size: 26px; line-height: 32px; }
+
+    /* ---------- Brand Voice ---------- */
+    .voice { display: flex; align-items: center; justify-content: space-between; gap: 72px; padding-top: 64px; padding-bottom: 140px; }
+    .voice-copy { width: 500px; flex-shrink: 0; display: flex; flex-direction: column; gap: 24px; }
+    .h2 { font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.035em; }
+    .lede { font-size: 18px; line-height: 29px; color: var(--stone); }
+    .ticks { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; font-size: 16px; line-height: 20px; }
+    .ticks li { display: flex; align-items: center; gap: 12px; }
+    .tick { width: 24px; height: 24px; border-radius: 8px; background: var(--glacier); display: grid; place-items: center; flex-shrink: 0; }
+
+    .voice-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 32px; background: #fff; border: 1px solid #E3ECE7; border-radius: 28px; box-shadow: inset 0 1px 0 #fff, 0 40px 80px -40px rgba(14,42,32,.28), 0 8px 20px -12px rgba(14,42,32,.10); }
+    .vp-head { display: flex; justify-content: space-between; align-items: center; }
+    .vp-id { display: flex; align-items: center; gap: 12px; }
+    .vp-badge { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--lichen); display: grid; place-items: center; font-weight: 700; }
+    .vp-name { font-size: 17px; line-height: 22px; font-weight: 600; }
+    .vp-sub { font-size: 13px; line-height: 16px; color: var(--stone); }
+    .vp-score { display: flex; align-items: baseline; gap: 4px; }
+    .vp-score b { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; color: var(--evergreen); }
+    .vp-score span { font-size: 13px; color: var(--stone); }
+    .sliders { display: flex; flex-direction: column; gap: 18px; }
+    .slider { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 18px; }
+    .slider .label { width: 84px; flex-shrink: 0; color: var(--stone); }
+    .slider .value { width: 76px; flex-shrink: 0; text-align: right; font-weight: 500; }
+    .track { position: relative; flex: 1; height: 8px; border-radius: 999px; background: #E6EEEA; }
+    .track .fill { height: 8px; border-radius: 999px; background: var(--evergreen); }
+    .track .knob { position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 999px; background: #fff; border: 3px solid var(--evergreen); box-shadow: 0 2px 6px rgba(14,42,32,.22); transform: translateX(-50%); }
+    .words { display: flex; gap: 16px; padding-top: 4px; }
+    .words > div { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .cap { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .words p { font-size: 15px; line-height: 24px; }
+    .never { color: var(--rust); }
+    .never s { text-decoration-thickness: 1px; }
+    .compare { border-top: 1px solid #E3ECE7; padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .compare-row { display: flex; gap: 12px; align-items: flex-start; }
+    .compare-row .cap { width: 84px; flex-shrink: 0; padding-top: 3px; white-space: nowrap; }
+    .compare-row p { font-size: 15px; line-height: 23px; }
+
+    /* ---------- Every channel ---------- */
+    .channels { position: relative; overflow: hidden; background: var(--ink); padding-top: 220px; padding-bottom: 140px; }
+    .channels-dither { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; min-width: 1440px; height: 640px; background: url("design-assets/night-aurora-dither.png") center top / 100% 100% no-repeat; pointer-events: none; }
+    .channels .wrap { position: relative; display: flex; flex-direction: column; gap: 72px; }
+    .channels h2 { font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.035em; color: var(--snow); }
+    .flow { display: flex; align-items: center; }
+    .brief { width: 420px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 24px; border: 1px solid #24503E; background: linear-gradient(180deg, #17402F 0%, #123526 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.6); }
+    .brief-head { display: flex; justify-content: space-between; align-items: center; }
+    .brief-head .cap { color: var(--mint); letter-spacing: .12em; }
+    .brief-head span { font-size: 13px; line-height: 16px; color: #7FA595; }
+    .brief h3 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.015em; color: var(--snow); }
+    .brief dl { margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: 12px; font-size: 14px; line-height: 18px; }
+    .brief dt { color: #7FA595; }
+    .brief dd { margin: 0; color: #DDEBE4; }
+    .brief dd.voice-match { color: var(--lichen); }
+    .connector { flex-shrink: 0; }
+    .channel-list { width: 680px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+    .channel { height: 72px; display: flex; align-items: center; gap: 16px; padding-inline: 20px; border-radius: 16px; border: 1px solid #24503E; background: rgba(255,255,255,.03); }
+    .channel.live { border-color: #5E9F7F; background: rgba(184,227,200,.10); box-shadow: 0 0 0 4px rgba(143,209,171,.08); }
+    .ch-icon { width: 36px; height: 36px; border-radius: 10px; background: #1C4A37; display: grid; place-items: center; flex-shrink: 0; }
+    .channel.live .ch-icon { background: var(--lichen); }
+    .ch-name { width: 170px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ch-name b { font-size: 15px; line-height: 18px; font-weight: 600; color: var(--snow); }
+    .ch-name span { font-size: 13px; line-height: 16px; color: #7FA595; }
+    .ch-preview { flex: 1; min-width: 0; font-size: 14px; line-height: 18px; color: #A9C4B7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-status { width: 120px; flex-shrink: 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; font-weight: 500; color: #DDEBE4; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+    .dot.live { background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .dot.soon { background: var(--gold); }
+    .dot.idle { background: #5E7A6E; }
+    .ch-status.published { color: var(--lichen); }
+    .ch-status.quiet { color: #A9C4B7; }
+
+    /* ---------- Workspace ---------- */
+    .workspace { display: flex; flex-direction: column; align-items: center; gap: 56px; padding-top: 140px; padding-bottom: 120px; }
+    .section-head { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding-inline: var(--gutter); }
+    .stage { position: relative; width: 100%; height: 780px; background: radial-gradient(circle, rgba(19,111,75,.18) 1.1px, transparent 1.6px) 0 0 / 18px 18px; }
+    .stage::before, .stage::after { content: ""; position: absolute; left: 0; right: 0; height: 140px; pointer-events: none; }
+    .stage::before { top: 0; background: linear-gradient(180deg, var(--snow), rgba(247,250,248,0)); }
+    .stage::after { bottom: 0; background: linear-gradient(0deg, var(--snow), rgba(247,250,248,0)); }
+    .stage-inner { position: absolute; top: 0; left: 50%; width: 1440px; height: 780px; margin-left: -720px; z-index: 1; }
+    .leaders { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .doc { position: absolute; left: 420px; top: 30px; width: 600px; height: 720px; display: flex; flex-direction: column; gap: 22px; padding: 44px 48px; background: #fff; border: 1px solid #E3ECE7; border-radius: 16px; box-shadow: 0 1px 2px rgba(14,42,32,.06), 0 50px 90px -40px rgba(14,42,32,.32); }
+    .doc-meta { display: flex; justify-content: space-between; font-size: 13px; line-height: 16px; color: var(--stone); }
+    .doc-meta b { font-weight: 500; color: var(--evergreen); }
+    .doc h3 { font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.025em; }
+    .doc p { font-size: 16px; line-height: 28px; color: var(--body); }
+    .kw { color: var(--evergreen); font-weight: 500; text-decoration: underline 1px dotted; text-underline-offset: 3px; }
+    .flagged { color: var(--ink); font-weight: 600; text-decoration: underline 1px var(--gold); text-underline-offset: 3px; }
+    .edit { border-left: 3px solid var(--mid); padding-left: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .edit .old { color: #9AA8A2; text-decoration: line-through 1px; }
+    .edit .new { color: var(--ink); font-weight: 500; }
+    .doc-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #E3ECE7; display: flex; justify-content: space-between; align-items: center; font-size: 14px; line-height: 18px; color: var(--stone); }
+    .doc-foot span:first-child { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+    .doc-foot i { width: 8px; height: 8px; border-radius: 999px; background: var(--gold); }
+    .note { position: absolute; width: 270px; display: flex; flex-direction: column; gap: 10px; }
+    .note h4 { margin: 0; font-size: 21px; line-height: 26px; font-weight: 600; letter-spacing: -0.015em; }
+    .note p { font-size: 15px; line-height: 23px; color: var(--stone); }
+    .metric { display: flex; align-items: baseline; gap: 10px; padding-top: 4px; white-space: nowrap; }
+    .metric b { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.03em; color: var(--evergreen); }
+    .metric span { font-size: 13px; line-height: 16px; color: var(--stone); }
+    .comments { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+    .comment { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 21px; color: var(--body); }
+    .comment b { color: var(--ink); font-weight: 600; }
+    .av { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; font-size: 11px; line-height: 14px; font-weight: 600; }
+    .av.dark { background: var(--ink); color: var(--lichen); }
+    .av.light { background: var(--lichen); color: var(--ink); }
+    .route { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
+    .route i { display: block; flex-shrink: 0; }
+    .route .n { width: 9px; height: 9px; border-radius: 999px; background: var(--evergreen); }
+    .route .l { width: 22px; height: 2px; background: var(--evergreen); }
+    .route .now { width: 11px; height: 11px; border-radius: 999px; background: #fff; border: 3px solid var(--gold); }
+    .route .l.off, .route .n.off { background: #CFDDD6; }
+    .route span { padding-left: 6px; font-size: 13px; line-height: 16px; color: var(--stone); white-space: nowrap; }
+
+    /* ---------- How it works ---------- */
+    .how { display: flex; flex-direction: column; align-items: center; gap: 48px; padding-top: 100px; padding-bottom: 140px; overflow: hidden; }
+    .how .lede { max-width: 760px; }
+    .profile { position: relative; width: 100%; height: 260px; }
+    .profile-inner { position: absolute; top: 0; left: 50%; width: 1440px; height: 260px; margin-left: -720px; }
+    .profile-inner svg { position: absolute; inset: 0; }
+    .camp { position: absolute; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); white-space: nowrap; }
+    .camp.top { color: var(--evergreen); }
+    .edge-fade { position: absolute; top: 0; height: 260px; width: 200px; }
+    .edge-fade.l { left: 0; background: linear-gradient(90deg, var(--snow), rgba(247,250,248,0)); }
+    .edge-fade.r { right: 0; background: linear-gradient(270deg, var(--snow), rgba(247,250,248,0)); }
+    .steps { display: flex; gap: 27px; padding-left: 13px; width: 1280px; margin: -24px 0 0; list-style: none; }
+    .step { width: 400px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .step-n { font-size: 15px; line-height: 18px; font-weight: 600; color: var(--evergreen); }
+    .step h3 { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+    .step p { max-width: 340px; font-size: 16px; line-height: 25px; color: var(--stone); }
+
+    /* ---------- Customers ---------- */
+    .customers { display: flex; flex-direction: column; align-items: center; gap: 64px; padding-top: 60px; padding-bottom: 150px; }
+    .featured { width: 100%; max-width: 1060px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+    .featured blockquote { font-size: 46px; line-height: 56px; font-weight: 500; letter-spacing: -0.03em; }
+    .person { display: flex; align-items: center; gap: 14px; text-align: left; }
+    .person .av { display: grid; width: 48px; height: 48px; font-size: 16px; line-height: 20px; }
+    .person b { display: block; font-size: 16px; line-height: 20px; font-weight: 600; }
+    .person span { display: block; font-size: 14px; line-height: 18px; color: var(--stone); }
+    .stats { width: 100%; display: flex; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 0; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat b { font-size: 64px; line-height: 66px; font-weight: 600; letter-spacing: -0.04em; color: var(--evergreen); }
+    .stat span { font-size: 15px; color: var(--stone); }
+    .quotes { width: 100%; display: flex; }
+    .quotes figure { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .quotes figure:first-child { padding-right: 56px; }
+    .quotes figure + figure { padding-left: 56px; border-left: 1px solid var(--line); }
+    .quotes blockquote { font-size: 22px; line-height: 33px; letter-spacing: -0.01em; }
+    .quotes .person { gap: 12px; }
+    .quotes .av { width: 40px; height: 40px; font-size: 14px; }
+    .quotes .av.green { background: var(--evergreen); color: #fff; }
+    .quotes .person b { font-size: 15px; line-height: 19px; }
+    .quotes .person span { font-size: 13px; line-height: 17px; }
+
+    /* ---------- Pricing ---------- */
+    .pricing { background: var(--pricing-bg); }
+    .pricing .wrap { display: flex; flex-direction: column; align-items: center; gap: 48px; padding-top: 120px; padding-bottom: 140px; }
+    .pricing-head { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+    .tabs { display: flex; align-items: flex-end; }
+    .tab { display: flex; align-items: center; gap: 10px; padding: 0 22px 14px; border: 0; border-bottom: 2px solid #D3DFD8; background: none; cursor: pointer; font: 500 16px/20px "Parkinsans", system-ui, sans-serif; color: var(--stone); transition: color .15s, border-color .15s; }
+    .tab small { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--evergreen); }
+    .tab[aria-selected="true"] { border-bottom-color: var(--evergreen); color: var(--ink); font-weight: 600; }
+    .tab:hover { color: var(--ink); }
+    .tab:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 4px; }
+    .plans { width: 100%; display: flex; gap: 20px; }
+    .plan { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 36px; border-radius: 28px; background: var(--snow); border: 1px solid #fff; box-shadow: 10px 12px 28px rgba(14,42,32,.10), -8px -8px 22px rgba(255,255,255,.9); position: relative; overflow: hidden; }
+    .plan-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+    .plan-name { display: flex; flex-direction: column; gap: 8px; }
+    .plan-name h3 { font-size: 22px; line-height: 28px; font-weight: 600; }
+    .plan-name p { font-size: 15px; line-height: 22px; color: var(--stone); white-space: nowrap; }
+    .price { position: relative; display: flex; flex-direction: column; gap: 10px; }
+    .price b { font-size: 56px; line-height: 56px; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+    .price span { font-size: 15px; line-height: 18px; color: var(--stone); }
+    .plan-btn { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 6px 20px; border-radius: 12px; border: 1px solid; font-size: 16px; line-height: 20px; font-weight: 600; transition: transform .15s ease, filter .15s ease; }
+    .plan-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .plan-btn:active { transform: translateY(1px); }
+    .plan-btn:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 3px; }
+    .plan-btn .go { width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; }
+    .plan-btn.green { color: #fff; background-image: var(--btn-green); border-color: #0E5A3D; box-shadow: var(--btn-green-shadow); }
+    .plan-btn.green .go { background: linear-gradient(180deg, #2B9A6A 0%, #1B7C53 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(0,0,0,.25); }
+    .plan-btn.white { color: var(--ink); background: linear-gradient(180deg, #FFFFFF 0%, #E6F0EA 100%); border-color: #fff; box-shadow: inset 0 -2px 3px rgba(14,42,32,.06), 0 1px 2px rgba(0,0,0,.18), 0 12px 22px -8px rgba(0,0,0,.40); }
+    .plan-btn.white .go { background-image: var(--btn-green); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 1px 2px rgba(14,42,32,.30); }
+    .features { position: relative; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid #E1EBE6; }
+    .features .cap { color: var(--stone); }
+    .features li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 18px; }
+    .plan.pro { color: #fff; border-color: #0E5A3D; background: linear-gradient(170deg, #1A7D55 0%, #136F4B 40%, #0E553A 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 14px 18px 36px rgba(14,42,32,.28), -8px -8px 22px rgba(255,255,255,.85); }
+    .plan.pro .plan-name p, .plan.pro .price span { color: #D6EEDF; }
+    .plan.pro .features { border-top-color: rgba(255,255,255,.16); }
+    .plan.pro .features .cap { color: var(--lichen); }
+    .plan.pro .glow { position: absolute; left: 180px; top: -140px; width: 340px; height: 260px; border-radius: 999px; background: var(--mint); filter: blur(70px); opacity: .35; pointer-events: none; }
+    .tag { display: flex; align-items: center; flex-shrink: 0; transform: rotate(3deg); }
+    .tag span { height: 26px; display: flex; align-items: center; padding: 0 4px 0 10px; background: var(--lichen); border-radius: 4px 0 0 4px; color: var(--ink); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+
+    /* ---------- Final CTA ---------- */
+    .final { position: relative; overflow: hidden; height: 860px; background: #F2F8F4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 0 var(--gutter) 110px; text-align: center; }
+    .final-layers { position: absolute; top: 0; left: 50%; width: 1440px; height: 860px; margin-left: -720px; pointer-events: none; }
+    .final-dither { position: absolute; left: 50%; transform: translateX(-50%); top: -40px; width: 100%; min-width: 1440px; height: 900px; background: url("design-assets/hero-aurora-dither.png") center / 100% 100% no-repeat; pointer-events: none; }
+    .final-top { position: absolute; left: 0; right: 0; top: 0; height: 240px; background: linear-gradient(180deg, var(--pricing-bg) 0%, rgba(238,245,241,.85) 35%, rgba(238,245,241,0) 100%); pointer-events: none; }
+    .final-night { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(14,42,32,0) 0%, rgba(14,42,32,.35) 45%, rgba(14,42,32,.85) 80%, var(--ink) 100%); pointer-events: none; }
+    .final h2 { position: relative; font-size: 84px; line-height: 88px; font-weight: 600; letter-spacing: -0.04em; }
+    .final p { position: relative; font-size: 19px; line-height: 29px; color: var(--body); }
+    .final .hero-ctas { padding-top: 8px; }
+
+    /* ---------- Footer ---------- */
+    .footer { background: var(--ink); color: var(--snow); }
+    .footer .wrap { display: flex; flex-direction: column; gap: 48px; padding-top: 88px; padding-bottom: 40px; }
+    .foot-top { display: flex; justify-content: space-between; gap: 48px; }
+    .foot-brand { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 18px; }
+    .foot-brand p { font-size: 15px; line-height: 24px; color: #A9C4B7; }
+    .foot-cols { display: flex; gap: 72px; }
+    .foot-col { width: 120px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 18px; }
+    .foot-col:last-child { width: 100px; }
+    .foot-col .cap { color: var(--mint); letter-spacing: .12em; }
+    .foot-col a { color: #DDEBE4; transition: color .15s; }
+    .foot-col a:hover { color: #fff; }
+    .wordmark { display: flex; justify-content: center; font-size: 286px; line-height: 290px; font-weight: 700; letter-spacing: -0.06em; color: #143A2C; white-space: nowrap; user-select: none; }
+    .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid #24503E; font-size: 14px; line-height: 18px; color: #7FA595; }
+    .foot-bottom span:last-child { display: flex; align-items: center; gap: 8px; color: #A9C4B7; }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 1280px) {
+      :root { --gutter: 48px; }
+      .voice-copy { width: 420px; }
+      .flow { flex-direction: column; align-items: stretch; gap: 32px; }
+      .connector { display: none; }
+      .brief { width: 100%; max-width: 560px; }
+      .channel-list { width: 100%; }
+      .stage { height: auto; background-size: 18px 18px; padding: 40px var(--gutter) 60px; }
+      .stage-inner { position: relative; left: auto; margin: 0 auto; width: 100%; max-width: 1000px; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .leaders { display: none; }
+      .doc { position: relative; inset: auto; grid-column: 1 / -1; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+      .doc-foot { margin-top: 12px; }
+      .note { position: relative; inset: auto !important; width: auto !important; }
+      .steps { width: 100%; padding: 0 var(--gutter); gap: 24px; }
+      .step { width: auto; flex: 1; }
+      .plans { flex-direction: column; max-width: 560px; }
+      .plan { flex: none; }
+      .foot-top { flex-direction: column; }
+      .foot-cols { flex-wrap: wrap; gap: 40px; }
+      .wordmark { font-size: 21vw; line-height: 1.02; }
+    }
+    @media (max-width: 1100px) {
+      .hero-cards { flex-wrap: wrap; max-width: 640px; margin: 0 auto; }
+      .pcard.low { margin-top: 0; }
+      .voice { flex-direction: column; align-items: stretch; }
+      .voice-copy { width: 100%; }
+      .logo-row { flex-wrap: wrap; justify-content: center; gap: 24px 40px; padding-inline: 0; }
+      .profile { display: none; }
+      .steps { flex-direction: column; align-items: center; margin-top: 0; }
+    }
+    @media (max-width: 760px) {
+      :root { --gutter: 20px; }
+      .nav-links, .nav-actions .btn-light { display: none; }
+      .hero h1 { font-size: clamp(40px, 12vw, 54px); line-height: 1.06; }
+      .hero-sub { font-size: 17px; line-height: 27px; }
+      .announce { flex-direction: column; gap: 10px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; margin: 0 auto; }
+      .hero-ctas .btn { justify-content: center; }
+      .pcard { width: 100%; height: auto; }
+      .h2, .channels h2 { font-size: 40px; line-height: 44px; }
+      .channels { padding-top: 140px; }
+      .ch-preview { display: none; }
+      .ch-name { width: auto; flex: 1; }
+      .stage-inner { grid-template-columns: 1fr; }
+      .doc { padding: 28px 24px; }
+      .doc h3 { font-size: 26px; line-height: 32px; }
+      .featured blockquote { font-size: 28px; line-height: 36px; }
+      .stats { flex-direction: column; }
+      .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+      .stat b { font-size: 48px; line-height: 52px; }
+      .quotes { flex-direction: column; gap: 40px; }
+      .quotes figure:first-child { padding-right: 0; }
+      .quotes figure + figure { padding-left: 0; padding-top: 40px; border-left: 0; border-top: 1px solid var(--line); }
+      .plan { padding: 28px; }
+      .plan-name p { white-space: normal; }
+      .plan-top { gap: 12px; }
+      .final { height: 720px; }
+      .final h2 { font-size: 46px; line-height: 50px; }
+      .foot-cols { gap: 32px; }
+      .foot-col { width: calc(50% - 16px); }
+      .foot-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="aura-stage" aria-hidden="true">
+      <div class="blob" style="left:-160px; top:360px; width:760px; height:460px; background:#9FD8B7; filter:blur(110px); opacity:.55;"></div>
+      <div class="blob" style="left:960px; top:80px; width:620px; height:420px; background:#8FD1AB; filter:blur(120px); opacity:.45;"></div>
+      <div class="blob" style="left:430px; top:640px; width:620px; height:300px; background:#4FA27A; filter:blur(120px); opacity:.28;"></div>
+    </div>
+    <div class="hero-aura" aria-hidden="true"></div>
+    <div class="aura-stage" aria-hidden="true">
+      <div class="blob" style="left:300px; top:150px; width:840px; height:420px; background:#F7FAF8; filter:blur(70px); opacity:.85;"></div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <div class="nav-left">
+          <a class="brand" href="#" aria-label="Quillmind home">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3C27 10.5 38 19.5 38 29V45H10V29C10 19.5 21 10.5 24 3Z" fill="#136F4B"/><path d="M24 3C25.5 6.75 29 10.9 32.1 15.25L28 18.6L24 15.2L20 18.6L15.9 15.25C19 10.9 22.5 6.75 24 3Z" fill="#B8E3C8"/><path d="M24 21V29" stroke="#F7FAF8" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="33.5" r="3.6" fill="#F7FAF8"/></svg>
+            quillmind
+          </a>
+          <div class="nav-links">
+            <a href="#product">Product</a>
+            <a href="#how">How it works</a>
+            <a href="#customers">Customers</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#">Changelog</a>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-light btn-sm" href="#">Log in</a>
+          <a class="btn btn-green btn-sm" href="#pricing">Start free</a>
+        </div>
+      </nav>
+
+      <div class="hero-copy">
+        <a class="announce" href="#product">
+          <span class="flag">
+            <span class="flag-body"><i></i>New trail · Brand Voice 2.0</span>
+            <svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M0 0H3.5L13 15L3.5 30H0V0Z" fill="#136F4B"/></svg>
+          </span>
+          <span>Learns your tone from five samples <span class="arrow">→</span></span>
+        </a>
+        <h1>One brief.<br><span class="shine">Every channel.</span></h1>
+        <p class="hero-sub">Quillmind uses your idea to craft blog posts and also publishes them on social media.</p>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn btn-green" href="#pricing">Start writing free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#B8E3C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-light" href="#how">
+          <span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5v-7z" fill="#fff"/></svg></span>
+          Take the 2-min tour
+        </a>
+      </div>
+
+      <div class="hero-cards" aria-label="Example drafts">
+        <article class="pcard low">
+          <div class="pcard-meta"><b>Blog post</b><span>1,240 words</span></div>
+          <h3>Your dashboard now answers back.</h3>
+          <p>Marketing leads lose an hour every Monday stitching reports. Here's how we gave it back.</p>
+        </article>
+        <article class="pcard green">
+          <div class="pcard-meta"><b>Newsletter</b><span>98% on-voice</span></div>
+          <h3>Subject: Your Monday report just wrote itself</h3>
+          <p>Hi Priya, quick one this week. The new dashboard summarises your numbers in plain English.</p>
+        </article>
+        <article class="pcard">
+          <div class="pcard-meta"><b>LinkedIn</b><span>3 variants</span></div>
+          <h3>We counted 212 hours of reports nobody read.</h3>
+          <p>So we fixed it. Here's what changed ↓</p>
+        </article>
+        <article class="pcard low">
+          <div class="pcard-meta"><b>Search ad</b><span>30 / 90 chars</span></div>
+          <h3>Reports in plain English</h3>
+          <p style="color:#33433C">Ask your dashboard a question and get the answer, not another chart. Try it free.</p>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Logos -->
+    <section class="wrap logos" aria-label="Customers">
+      <p class="logos-caption">Content teams at 10,000+ companies write with Quillmind</p>
+      <div class="logo-row">
+        <span style="font-weight:700; letter-spacing:-0.03em;">Vertexa</span>
+        <span style="font-size:24px; font-weight:500; letter-spacing:0.08em;">LUMENLY</span>
+        <span style="font-weight:800; letter-spacing:-0.04em;">gridwell</span>
+        <span style="font-weight:400; letter-spacing:-0.01em;">Tidepool</span>
+        <span style="font-weight:600; letter-spacing:-0.02em;">Hexalane</span>
+        <span style="font-size:24px; font-weight:700; letter-spacing:0.02em;">NORTHFOLK</span>
+      </div>
+    </section>
+
+    <!-- Brand Voice -->
+    <section class="wrap voice" id="product">
+      <div class="voice-copy">
+        <h2 class="h2">Sounds like you on the <span class="shine">first draft.</span></h2>
+        <p class="lede">Upload five pieces you're proud of. Quillmind learns your tone, the words you always use and the ones you'd never touch, then applies them to every draft your team writes.</p>
+        <ul class="ticks">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2L9.5 3.5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>New hires write on-brand copy in week one</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2L9.5 3.5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One profile per brand, product line or region</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2L9.5 3.5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every draft gets a voice-match score before review</li>
+        </ul>
+      </div>
+
+      <div class="voice-panel" aria-label="Brand Voice profile example">
+        <div class="vp-head">
+          <div class="vp-id">
+            <div class="vp-badge">V</div>
+            <div>
+              <div class="vp-name">Vertexa voice</div>
+              <div class="vp-sub">Trained on 5 samples · updated today</div>
+            </div>
+          </div>
+          <div class="vp-score"><b>98</b><span>% match</span></div>
+        </div>
+        <div class="sliders">
+          <div class="slider"><span class="label">Direct</span><div class="track"><div class="fill" style="width:82%"></div><div class="knob" style="left:82%"></div></div><span class="value">Very</span></div>
+          <div class="slider"><span class="label">Warm</span><div class="track"><div class="fill" style="width:64%"></div><div class="knob" style="left:64%"></div></div><span class="value">Friendly</span></div>
+          <div class="slider"><span class="label">Playful</span><div class="track"><div class="fill" style="width:34%"></div><div class="knob" style="left:34%"></div></div><span class="value">A little</span></div>
+          <div class="slider"><span class="label">Technical</span><div class="track"><div class="fill" style="width:22%"></div><div class="knob" style="left:22%"></div></div><span class="value">Rarely</span></div>
+        </div>
+        <div class="words">
+          <div><span class="cap" style="color:#136F4B">Always say</span><p>you, plain English, ship, customers</p></div>
+          <div class="never"><span class="cap">Never say</span><p><s>leverage</s>, <s>synergy</s>, <s>game-changer</s>, <s>users</s></p></div>
+        </div>
+        <div class="compare">
+          <div class="compare-row"><span class="cap" style="color:#7E8E87">Generic</span><p style="color:#7E8E87"><s>In today's fast-paced world, leveraging data is a game-changer for teams.</s></p></div>
+          <div class="compare-row"><span class="cap" style="color:#136F4B">Your voice</span><p style="font-weight:500">Your Monday report just wrote itself. Here's what changed, in plain English.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Every channel -->
+    <section class="channels">
+      <div class="channels-dither" aria-hidden="true"></div>
+      <div class="blob" aria-hidden="true" style="left:calc(50% + 100px); top:-120px; width:700px; height:360px; background:#4FA27A; filter:blur(120px); opacity:.25;"></div>
+      <div class="wrap">
+        <h2>Write it once.<br><span class="shine-mint">Ship it everywhere.</span></h2>
+        <div class="flow">
+          <article class="brief">
+            <div class="brief-head"><span class="cap">The brief</span><span>Written by Priya · 4 min</span></div>
+            <h3>Launch: Ask-your-dashboard</h3>
+            <dl>
+              <dt>Audience</dt><dd>Marketing leads at mid-size SaaS</dd>
+              <dt>Goal</dt><dd>Trial sign-ups from existing readers</dd>
+              <dt>Angle</dt><dd>Reporting is broken. We fixed it.</dd>
+              <dt>Voice</dt><dd class="voice-match">Vertexa · 98% match</dd>
+            </dl>
+          </article>
+          <svg class="connector" width="180" height="440" viewBox="0 0 180 440" fill="none" aria-hidden="true">
+            <path d="M0 220C90 220 90 36 180 36" stroke="#8FD1AB" stroke-width="2"/>
+            <path d="M0 220C90 220 90 128 180 128" stroke="#2F6650" stroke-width="2"/>
+            <path d="M0 220H180" stroke="#2F6650" stroke-width="2"/>
+            <path d="M0 220C90 220 90 312 180 312" stroke="#2F6650" stroke-width="2"/>
+            <path d="M0 220C90 220 90 404 180 404" stroke="#2F6650" stroke-width="2"/>
+            <circle cx="4" cy="220" r="4" fill="#8FD1AB"/>
+          </svg>
+          <div class="channel-list">
+            <div class="channel live">
+              <span class="ch-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3h10M3 6.5h10M3 10h6" stroke="#0E2A20" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span class="ch-name"><b>Blog post</b><span>to Webflow</span></span>
+              <span class="ch-preview">Stop exporting CSVs. Your dashboard now answers back.</span>
+              <span class="ch-status published"><i class="dot live"></i>Published</span>
+            </div>
+            <div class="channel">
+              <span class="ch-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" stroke="#B8E3C8" stroke-width="1.5"/><path d="M2.5 4.5L8 8.5l5.5-4" stroke="#B8E3C8" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <span class="ch-name"><b>Newsletter</b><span>to HubSpot</span></span>
+              <span class="ch-preview">Subject: Your Monday report just wrote itself</span>
+              <span class="ch-status"><i class="dot soon"></i>Tue, 9:00</span>
+            </div>
+            <div class="channel">
+              <span class="ch-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" stroke="#B8E3C8" stroke-width="1.5"/><path d="M5.5 7v3.5M5.5 5.2v.1M8 10.5V7.8c0-.7.6-1.3 1.3-1.3s1.2.6 1.2 1.3v2.7" stroke="#B8E3C8" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="ch-name"><b>LinkedIn</b><span>3 posts for 3 authors</span></span>
+              <span class="ch-preview">We counted. Our marketing team spent 212 hours…</span>
+              <span class="ch-status"><i class="dot soon"></i>Wed, 8:30</span>
+            </div>
+            <div class="channel">
+              <span class="ch-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#B8E3C8" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="ch-name"><b>X thread</b><span>6 posts</span></span>
+              <span class="ch-preview">1/ Monday reporting is broken. Here's how we fixed it ↓</span>
+              <span class="ch-status quiet"><i class="dot idle"></i>In review</span>
+            </div>
+            <div class="channel">
+              <span class="ch-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="#B8E3C8" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="#B8E3C8" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="ch-name"><b>Search ads</b><span>12 headlines</span></span>
+              <span class="ch-preview">Reports in plain English · Ask your dashboard anything</span>
+              <span class="ch-status quiet"><i class="dot idle"></i>Draft ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <section class="workspace">
+      <div class="section-head">
+        <h2 class="h2">Everything after the first draft.</h2>
+        <p class="lede">Editing, SEO, feedback and sign-off happen on the draft itself.</p>
+      </div>
+      <div class="stage">
+        <div class="stage-inner">
+          <svg class="leaders" width="1440" height="780" viewBox="0 0 1440 780" fill="none" aria-hidden="true">
+            <g stroke="#4FA27A" stroke-width="1.5" stroke-dasharray="4 4">
+              <path d="M372 166C410 166 420 253 462 253"/>
+              <path d="M372 426C410 426 420 334 462 334"/>
+              <path d="M1068 116C1030 116 1010 132 986 132"/>
+              <path d="M1068 356C1040 356 1030 418 990 418"/>
+              <path d="M1068 616C1040 616 1030 695 990 695"/>
+            </g>
+            <circle cx="464" cy="253" r="4" fill="#136F4B"/>
+            <circle cx="464" cy="334" r="4" fill="#136F4B"/>
+            <circle cx="984" cy="132" r="4" fill="#136F4B"/>
+            <circle cx="988" cy="418" r="4" fill="#E8C46A"/>
+            <circle cx="988" cy="695" r="4" fill="#E8C46A"/>
+          </svg>
+
+          <article class="doc" aria-label="Draft in the Quillmind editor">
+            <div class="doc-meta"><span>Blog post · Launch: Ask-your-dashboard</span><b>Draft 3 · 842 words</b></div>
+            <h3>Your Monday report just wrote itself</h3>
+            <p>Every Monday, marketing leads lose an hour stitching a <span class="kw">marketing dashboard</span> into slides nobody finishes reading.</p>
+            <div class="edit">
+              <p class="old">The fix is a better system, and then it can be turned into many different things by your team.</p>
+              <p class="new">One brief, and your team turns it into a week of content.</p>
+            </div>
+            <p>Last quarter our own team spent <span class="flagged">212 hours</span> on reports. So we taught the dashboard to answer in plain English, in your words.</p>
+            <p>Ask it what changed this week. It replies in a sentence, cites the numbers and links the chart.</p>
+            <div class="doc-foot"><span><i></i>In review with Marcus</span><span>Publishes Tue, 9:00</span></div>
+          </article>
+
+          <div class="note" style="left:96px; top:150px;">
+            <h4>SEO insights</h4>
+            <p>Keywords and gaps sit beside the draft, scored live as you edit.</p>
+            <div class="metric"><b>86</b><span>/ 100 · 3 keywords on target</span></div>
+          </div>
+          <div class="note" style="left:96px; top:410px;">
+            <h4>Smart editing</h4>
+            <p>Tightens hooks, cuts filler and fixes passive voice. Accept each edit with a click.</p>
+            <div class="metric"><b>9 → 7</b><span>reading grade · 3 edits</span></div>
+          </div>
+          <div class="note" style="left:1074px; top:100px;">
+            <h4>Brand Voice check</h4>
+            <p>Every draft is scored against your voice before anyone reviews it.</p>
+            <div class="metric"><b>98%</b><span>on-voice · 0 banned words</span></div>
+          </div>
+          <div class="note" style="left:1074px; top:340px; width:290px;">
+            <h4>Team collaboration</h4>
+            <p>Comment, assign and resolve right where the words are.</p>
+            <div class="comments">
+              <div class="comment"><span class="av dark">MR</span><span><b>Marcus</b> Can we cite where 212 hours comes from?</span></div>
+              <div class="comment"><span class="av light">PN</span><span><b>Priya</b> Linked the Q3 survey. Resolved.</span></div>
+            </div>
+          </div>
+          <div class="note" style="left:1074px; top:600px; width:290px;">
+            <h4>Approvals</h4>
+            <p>Set the route once. Nobody chases.</p>
+            <div class="route" aria-label="Approval route: two steps done, review is next">
+              <i class="n"></i><i class="l"></i><i class="n"></i><i class="l"></i><i class="now"></i><i class="l off"></i><i class="n off"></i><span>Review is next</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how">
+      <div class="section-head">
+        <h2 class="h2">From base camp to <span class="shine">published.</span></h2>
+        <p class="lede">Set it up in an afternoon. Your whole team feels the difference from the first draft.</p>
+      </div>
+      <div class="profile" aria-hidden="true">
+        <div class="profile-inner">
+          <svg width="1440" height="260" viewBox="0 0 1440 260" fill="none">
+            <defs>
+              <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B8E3C8" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#B8E3C8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 246L40 242L80 236L160 222L220 206L293 190L350 196L410 170L480 178L550 150L620 158L680 128L720 120L780 132L840 104L900 112L960 84L1020 92L1080 60L1146 40L1200 66L1250 58L1310 90L1360 104L1400 100L1440 112V260H0Z" fill="url(#ridgeFill)"/>
+            <path d="M0 246L40 242L80 236L160 222L220 206L293 190L350 196L410 170L480 178L550 150L620 158L680 128L720 120L780 132L840 104L900 112L960 84L1020 92L1080 60L1146 40L1200 66L1250 58L1310 90L1360 104L1400 100L1440 112" stroke="#136F4B" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M1132 49L1146 40L1160 49L1153 52L1146 47L1139 52Z" fill="#fff"/>
+            <path d="M293 190V250M720 120V250M1146 40V250" stroke="rgba(19,111,75,.25)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="293" cy="190" r="9" fill="#F7FAF8" stroke="#136F4B" stroke-width="3"/>
+            <circle cx="720" cy="120" r="9" fill="#F7FAF8" stroke="#136F4B" stroke-width="3"/>
+            <circle cx="1146" cy="40" r="9" fill="#136F4B" stroke="#136F4B" stroke-width="3"/>
+            <path d="M1146 31V6" stroke="#0E2A20" stroke-width="2"/>
+            <path d="M1147 6H1166L1161 12L1166 18H1147Z" fill="#136F4B"/>
+          </svg>
+          <span class="camp" style="left:226px; top:146px;">Base camp · 20 min</span>
+          <span class="camp" style="left:660px; top:76px;">The climb · 4 min</span>
+          <span class="camp top" style="left:1176px; top:28px;">Summit · same day</span>
+          <div class="edge-fade l"></div>
+          <div class="edge-fade r"></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">01</span><h3>Teach it your voice</h3><p>Add your style guide and five pieces you love. Quillmind builds a voice profile the whole team shares.</p></li>
+        <li class="step"><span class="step-n">02</span><h3>Brief and generate</h3><p>Describe the audience, goal and angle. Get a structured, on-brand draft for every channel you pick.</p></li>
+        <li class="step"><span class="step-n">03</span><h3>Refine and publish</h3><p>Polish with suggestions, collect approvals, then publish to your CMS, inbox and social in one go.</p></li>
+      </ol>
+    </section>
+
+    <!-- Customers -->
+    <section class="wrap customers" id="customers">
+      <figure class="featured">
+        <svg width="48" height="38" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 32V19C0 8 6 1.5 16 0l1.5 4.5C11.5 6.5 9 10.5 9 15h8v17H0zm22 0V19c0-11 6-17.5 16-19l1.5 4.5C33.5 6.5 31 10.5 31 15h8v17H22z" fill="#B8E3C8"/></svg>
+        <blockquote>We went from four blog posts a month to fourteen with the same three writers. The drafts <span class="shine">actually sound like us.</span></blockquote>
+        <figcaption class="person"><span class="av dark">PN</span><span><b>Priya Nair</b><span>Head of Content, Vertexa</span></span></figcaption>
+      </figure>
+
+      <div class="stats">
+        <div class="stat"><b>3.5×</b><span>more posts per month</span></div>
+        <div class="stat"><b>−52%</b><span>time spent in review</span></div>
+        <div class="stat"><b>1 week</b><span>for new hires to write on-brand</span></div>
+      </div>
+
+      <div class="quotes">
+        <figure>
+          <blockquote>“Brand Voice ended our endless tone debates. New hires write on-brand copy in their first week, and my review queue is half the size.”</blockquote>
+          <figcaption class="person"><span class="av green">MR</span><span><b>Marcus Reed</b><span>VP Marketing, Lumenly</span></span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Repurposing used to eat our Fridays. Now one webinar turns into a week of posts and emails before lunch.”</blockquote>
+          <figcaption class="person"><span class="av light">SO</span><span><b>Sofia Okafor</b><span>Content Lead, Tidepool</span></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="pricing-head">
+          <h2 class="h2">Start free. Climb when you're ready.</h2>
+          <p class="lede">More words, more voices and more control as your team grows.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Billing period">
+          <button class="tab" role="tab" aria-selected="false" data-billing="monthly">Monthly</button>
+          <button class="tab" role="tab" aria-selected="true" data-billing="annual">Annual <small>Save 20%</small></button>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top"><div class="plan-name"><h3>Starter</h3><p>For trying AI-assisted writing.</p></div></div>
+            <div class="price"><b>$0</b><span>free forever</span></div>
+            <a class="plan-btn green" href="#">Get started free<span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <ul class="features">
+              <li class="cap">Includes</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>10,000 words a month</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 seat, 1 Brand Voice</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Core editing suggestions</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Community support</li>
+            </ul>
+          </article>
+
+          <article class="plan pro">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="plan-top">
+              <div class="plan-name"><h3>Pro</h3><p>For teams shipping every week.</p></div>
+              <span class="tag"><span>Most teams</span><svg width="12" height="26" viewBox="0 0 12 26" aria-hidden="true"><path d="M0 0H3L11 13L3 26H0V0Z" fill="#B8E3C8"/></svg></span>
+            </div>
+            <div class="price"><b data-pro-price>$23</b><span data-pro-note>per seat / month, billed yearly</span></div>
+            <a class="plan-btn white" href="#">Start 14-day free trial<span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <ul class="features">
+              <li class="cap">Everything in Starter, plus</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#B8E3C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited words</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#B8E3C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 20 seats, 5 Brand Voices</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#B8E3C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SEO insights and repurposing</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#B8E3C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Publishing to CMS and social</li>
+            </ul>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top"><div class="plan-name"><h3>Enterprise</h3><p>For security and scale needs.</p></div></div>
+            <div class="price"><b>Custom</b><span>tailored to your team</span></div>
+            <a class="plan-btn green" href="#">Talk to sales<span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <ul class="features">
+              <li class="cap">Everything in Pro, plus</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited seats and voices</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SSO and SCIM provisioning</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom approval routes and API</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.3l3 2.9L12.5 5" stroke="#136F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated success manager</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final">
+      <div class="final-layers" aria-hidden="true">
+        <div class="blob" style="left:-160px; top:460px; width:700px; height:400px; background:#9FD8B7; filter:blur(110px); opacity:.55;"></div>
+        <div class="blob" style="left:980px; top:-40px; width:600px; height:380px; background:#8FD1AB; filter:blur(120px); opacity:.45;"></div>
+      </div>
+      <div class="final-dither" aria-hidden="true"></div>
+      <div class="final-layers" aria-hidden="true">
+        <div class="blob" style="left:320px; top:170px; width:800px; height:400px; background:#F2F8F4; filter:blur(60px); opacity:.9;"></div>
+      </div>
+      <div class="final-top" aria-hidden="true"></div>
+      <div class="final-night" aria-hidden="true"></div>
+
+      <h2>Your next great draft<br>is <span class="shine">minutes away.</span></h2>
+      <p>Join 10,000+ teams writing better content and publishing it sooner.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-green" href="#pricing">Start writing free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#B8E3C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-light" href="#">Talk to sales</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="#" aria-label="Quillmind home">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3C27 10.5 38 19.5 38 29V45H10V29C10 19.5 21 10.5 24 3Z" fill="#8FD1AB"/><path d="M24 3C25.5 6.75 29 10.9 32.1 15.25L28 18.6L24 15.2L20 18.6L15.9 15.25C19 10.9 22.5 6.75 24 3Z" fill="#F7FAF8"/><path d="M24 21V29" stroke="#0E2A20" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="33.5" r="3.6" fill="#0E2A20"/></svg>
+            quillmind
+          </a>
+          <p>The writing partner for marketing and content teams. One brief, every channel, always in your voice.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div class="foot-col"><span class="cap">Product</span><a href="#product">Brand Voice</a><a href="#">Repurposing</a><a href="#pricing">Pricing</a><a href="#">Changelog</a></div>
+          <div class="foot-col"><span class="cap">Resources</span><a href="#">Blog</a><a href="#">Writing guides</a><a href="#">Help center</a><a href="#">API docs</a></div>
+          <div class="foot-col"><span class="cap">Company</span><a href="#">About</a><a href="#customers">Customers</a><a href="#">Careers</a><a href="#">Contact</a></div>
+          <div class="foot-col"><span class="cap">Legal</span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+        </nav>
+      </div>
+      <div class="wordmark" aria-hidden="true">quillmind</div>
+      <div class="foot-bottom">
+        <span>© 2026 Quillmind, Inc.</span>
+        <span><i class="dot live"></i>All systems operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab');
+      var price = document.querySelector('[data-pro-price]');
+      var note = document.querySelector('[data-pro-note]');
+      var plans = {
+        annual: { price: '$23', note: 'per seat / month, billed yearly' },
+        monthly: { price: '$29', note: 'per seat / month, billed monthly' }
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+          var plan = plans[tab.dataset.billing];
+          price.textContent = plan.price;
+          note.textContent = plan.note;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

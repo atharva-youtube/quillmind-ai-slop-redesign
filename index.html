@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillmind — AI writing partner for marketing and content teams</title>
+<meta name="description" content="Quillmind helps marketing and content teams draft, edit and ship on-brand content 10x faster.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cf6'/%3E%3Cpath d='M16 6c1.2 6 4 8.800 10 10-6 1.200-8.800 4-10 10-1.200-6-4-8.800-10-10 6-1.200 8.800-4 10-10z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #6366F1;
+    --violet: #8B5CF6;
+    --purple: #A855F7;
+    --grad: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A855F7 100%);
+    --ink: #0F172A;
+    --body: #475569;
+    --muted: #64748B;
+    --line: #E7E9F3;
+    --bg: #FAFAFE;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04);
+    --shadow-md: 0 2px 4px rgba(15,23,42,.03), 0 12px 32px -8px rgba(49,46,129,.10);
+    --shadow-lg: 0 8px 16px -8px rgba(49,46,129,.10), 0 32px 64px -16px rgba(79,70,229,.20);
+    --radius: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  svg { display: block; flex-shrink: 0; }
+  :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 84px; }
+  .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 600; font-size: 15px; line-height: 1;
+    padding: 12px 20px; border-radius: 12px; white-space: nowrap;
+    border: 1px solid transparent;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    background: var(--grad); color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 8px 24px -6px rgba(124,92,246,.55);
+  }
+  .btn-primary:hover { box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 14px 36px -6px rgba(139,92,246,.7); }
+  .btn-secondary { background: var(--white); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+  .btn-secondary:hover { border-color: #C7C9F5; box-shadow: var(--shadow-md); }
+  .btn-white { background: #fff; color: #5B45E0; box-shadow: 0 10px 30px -8px rgba(30,20,90,.45); }
+  .btn-ghost-light { color: #fff; border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.1); }
+  .btn-ghost-light:hover { background: rgba(255,255,255,.18); }
+  .btn-lg { padding: 17px 28px; font-size: 16px; border-radius: 14px; }
+
+  /* Navbar */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.72);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid rgba(99,102,241,.10);
+    transition: box-shadow .25s ease;
+  }
+  .nav.scrolled { box-shadow: 0 8px 30px -18px rgba(49,46,129,.28); }
+  .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
+    display: grid; place-items: center; box-shadow: 0 6px 16px -6px rgba(124,92,246,.7);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; font-size: 14.5px; font-weight: 500; }
+  .nav-links a { transition: color .15s; }
+  .nav-links a:hover { color: var(--indigo); }
+  .nav-actions { display: flex; align-items: center; gap: 18px; }
+  .nav-login { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .nav-login:hover { color: var(--indigo); }
+  .nav-actions .btn { padding: 11px 17px; font-size: 14px; border-radius: 10px; }
+  .menu-btn { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; place-items: center; }
+  .mobile-menu { display: none; border-top: 1px solid var(--line); padding: 10px 24px 20px; background: rgba(255,255,255,.97); }
+  .mobile-menu a { display: block; padding: 11px 0; font-weight: 500; color: var(--ink); }
+
+  /* Hero */
+  .hero { position: relative; padding: 84px 0 40px; text-align: center; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: -72px 0 0 0; z-index: -2;
+    background:
+      radial-gradient(640px 420px at 50% 8%, rgba(139,92,246,.17), transparent 70%),
+      radial-gradient(520px 380px at 14% 34%, rgba(99,102,241,.11), transparent 70%),
+      radial-gradient(520px 380px at 86% 34%, rgba(168,85,247,.11), transparent 70%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(99,102,241,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 45% at 50% 18%, #000, transparent);
+    mask-image: radial-gradient(ellipse 60% 45% at 50% 18%, #000, transparent);
+  }
+  .announce {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px 7px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.85); border: 1px solid rgba(139,92,246,.25);
+    box-shadow: var(--shadow-sm); font-size: 13.5px; font-weight: 600; color: #5B45E0;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .announce:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .hero h1 {
+    font-size: clamp(40px, 6.6vw, 74px); line-height: 1.06; letter-spacing: -.04em;
+    font-weight: 800; color: var(--ink); max-width: 900px; margin: 28px auto 0;
+    text-wrap: balance;
+  }
+  .hero h1 .grad-text { white-space: nowrap; padding-right: .04em; }
+  .hero-sub { font-size: clamp(17px, 2vw, 20px); max-width: 640px; margin: 24px auto 0; text-wrap: balance; }
+  .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+  .hero-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+  /* Product mockup */
+  .mockup-wrap { position: relative; max-width: 1040px; margin: 68px auto 0; text-align: left; scroll-margin-top: 100px; }
+  .mockup-wrap::before {
+    content: ""; position: absolute; inset: 8% 4% -3%; z-index: -1;
+    background: var(--grad); filter: blur(70px); opacity: .26; border-radius: 40px;
+  }
+  .window {
+    background: #fff; border: 1px solid rgba(99,102,241,.16); border-radius: 18px;
+    overflow: hidden; box-shadow: var(--shadow-lg);
+  }
+  .window-bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); background: #F8F8FD;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots span { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+  .dots span:nth-child(2) { background: #FEBC2E; }
+  .dots span:nth-child(3) { background: #28C840; }
+  .demo-tabs { display: flex; gap: 4px; background: #EEEFF8; padding: 4px; border-radius: 10px; }
+  .demo-tab { font-size: 13px; font-weight: 600; color: var(--muted); padding: 5px 14px; border-radius: 7px; transition: background-color .2s, color .2s; }
+  .demo-tab:hover { color: var(--ink); }
+  .demo-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.10); }
+  .saved { justify-self: end; display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+  .saved i { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+  .window-body { display: grid; grid-template-columns: minmax(0,1fr) 330px; min-height: 460px; }
+  .editor { padding: 0 0 20px; display: flex; flex-direction: column; }
+  .toolbar { display: flex; align-items: center; gap: 4px; padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .toolbar b, .toolbar em, .toolbar u, .toolbar span.t { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; font-style: normal; text-decoration: none; }
+  .toolbar em { font-style: italic; }
+  .toolbar u { text-decoration: underline; }
+  .toolbar .sep { width: 1px; height: 18px; background: var(--line); margin: 0 8px; }
+  .voice-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #F1EFFE; color: #5B45E0; font-weight: 600; font-size: 12px; }
+  .doc { padding: 28px 40px 16px; flex: 1; }
+  .doc-meta { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--violet); }
+  .doc h3 { text-wrap: balance; font-size: 24px; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); margin: 8px 0 16px; }
+  .doc p { font-size: 15px; line-height: 1.75; margin-bottom: 14px; color: #334155; }
+  .mark { background: linear-gradient(transparent 62%, rgba(251,191,36,.38) 62%); transition: background .3s; }
+  .mark.focus { background: rgba(139,92,246,.18); border-radius: 3px; }
+  .mark.applied { background: rgba(34,197,94,.14); border-radius: 3px; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--indigo); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .doc-foot { display: flex; gap: 18px; padding: 14px 40px 0; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .doc-foot strong { color: var(--ink); font-weight: 600; }
+  .sidebar { border-left: 1px solid var(--line); background: #FBFAFF; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .side-head { display: flex; align-items: center; justify-content: space-between; }
+  .side-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .side-title svg { color: var(--violet); }
+  .count { font-size: 12px; font-weight: 700; color: #5B45E0; background: #EDEAFE; border-radius: 999px; padding: 2px 9px; }
+  .score { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .score-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+  .bar { height: 6px; border-radius: 99px; background: #ECEDF6; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--grad); border-radius: 99px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .suggestion {
+    display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .suggestion:hover { transform: translateY(-2px); border-color: #C4B5FD; box-shadow: var(--shadow-md); }
+  .suggestion .tag { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--violet); }
+  .suggestion .text { display: block; font-size: 13px; line-height: 1.5; margin-top: 4px; color: #334155; }
+  .suggestion .apply { display: inline-flex; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--indigo); }
+  .suggestion.done { background: #F3FDF6; border-color: #BBF7D0; cursor: default; }
+  .suggestion.done:hover { transform: none; box-shadow: none; }
+  .suggestion.done .tag, .suggestion.done .apply { color: #15803D; }
+  .reset { align-self: center; margin-top: auto; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .reset:hover { color: var(--indigo); }
+
+  .float-badge {
+    position: absolute; display: flex; align-items: center; gap: 12px;
+    padding: 12px 18px 12px 12px; border-radius: 16px;
+    background: rgba(255,255,255,.76);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 0 0 1px rgba(99,102,241,.12), 0 20px 44px -14px rgba(79,70,229,.38);
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-badge .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: var(--grad); }
+  .float-badge strong { display: block; font-size: 16px; color: var(--ink); line-height: 1.25; letter-spacing: -.01em; }
+  .float-badge small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .badge-output { left: -48px; bottom: 56px; }
+  .badge-voice { right: -44px; top: -50px; animation-delay: -3s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+  /* Logo bar */
+  .logos { padding: 56px 0 24px; text-align: center; }
+  .logos p { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .logo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px; max-width: 920px; margin: 28px auto 0; }
+  .wordmark { display: flex; align-items: center; gap: 9px; color: #8A94A8; font-size: 21px; font-weight: 700; letter-spacing: -.03em; transition: color .2s; }
+  .wordmark:hover { color: var(--ink); }
+
+  /* Section headings */
+  .section { padding: 104px 0; }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 56px; }
+  .pill {
+    display: inline-block; font-size: 13px; font-weight: 600; color: #5B45E0;
+    background: #F1EFFE; border: 1px solid #E2DCFD; padding: 5px 14px; border-radius: 999px;
+  }
+  .section-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.03em; font-weight: 800; color: var(--ink); margin: 18px 0 14px; text-wrap: balance; }
+  .section-head p { font-size: 17.5px; text-wrap: balance; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+
+  .card {
+    background: rgba(255,255,255,.92); border: 1px solid rgba(99,102,241,.12); border-radius: var(--radius);
+    box-shadow: inset 0 1px 0 #fff, var(--shadow-md);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(139,92,246,.35); box-shadow: inset 0 1px 0 #fff, var(--shadow-lg); }
+
+  .feature { padding: 32px 30px; }
+  .icon-badge {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(145deg, #EEF0FF, #F5ECFF); border: 1px solid #E4E1FB; color: #6D55EE; margin-bottom: 22px;
+  }
+  .feature h3, .step h3 { font-size: 18.5px; letter-spacing: -.015em; color: var(--ink); margin-bottom: 8px; }
+  .feature p, .step p { font-size: 15px; }
+
+  /* Steps */
+  .how { background: #fff; border-block: 1px solid var(--line); }
+  .steps { position: relative; list-style: none; }
+  .steps::before { content: ""; position: absolute; top: 27px; left: 16.66%; right: 16.66%; height: 2px; background: linear-gradient(90deg, #C7C9FB, #DDC4FC); }
+  .step { position: relative; text-align: center; padding: 0 16px; }
+  .num {
+    width: 56px; height: 56px; margin: 0 auto 22px; border-radius: 18px; background: var(--grad); color: #fff;
+    display: grid; place-items: center; font-size: 20px; font-weight: 800;
+    box-shadow: 0 0 0 8px #fff, 0 12px 28px -8px rgba(124,92,246,.6);
+    transition: transform .25s;
+  }
+  .step:hover .num { transform: translateY(-4px); }
+
+  /* Testimonials */
+  .quote { display: flex; flex-direction: column; padding: 30px; }
+  .stars { display: flex; gap: 3px; color: #F59E0B; margin-bottom: 18px; }
+  .quote blockquote { font-size: 15.5px; line-height: 1.7; color: #1E293B; flex: 1; }
+  .person { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; background: var(--grad); }
+  .avatar.a2 { background: linear-gradient(135deg, #4F46E5, #6366F1); }
+  .avatar.a3 { background: linear-gradient(135deg, #8B5CF6, #C026D3); }
+  .person strong { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.35; }
+  .person span.role { display: block; font-size: 13px; color: var(--muted); }
+
+  /* Pricing */
+  .pricing { background: linear-gradient(180deg, var(--bg), #F4F2FF 55%, var(--bg)); }
+  .billing { display: flex; justify-content: center; align-items: center; gap: 14px; margin: -20px 0 52px; font-size: 14.5px; font-weight: 600; flex-wrap: wrap; }
+  .billing .opt { color: var(--muted); cursor: pointer; transition: color .2s; }
+  .billing .opt.active { color: var(--ink); }
+  .switch { width: 52px; height: 30px; border-radius: 99px; background: #CBD0E1; position: relative; transition: background .25s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(15,23,42,.25); transition: transform .25s cubic-bezier(.3,1.3,.5,1); }
+  .switch[aria-checked="true"] { background: var(--grad); }
+  .switch[aria-checked="true"]::after { transform: translateX(22px); }
+  .save { font-size: 12px; font-weight: 700; color: #15803D; background: #DCFCE7; padding: 3px 10px; border-radius: 99px; }
+  .plans { align-items: stretch; }
+  .plan { display: flex; flex-direction: column; padding: 34px 30px 30px; position: relative; }
+  .plan.featured {
+    border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+    box-shadow: 0 0 0 5px rgba(139,92,246,.09), 0 28px 70px -18px rgba(124,92,246,.52);
+  }
+  .plan.featured:hover { border-color: transparent; box-shadow: 0 0 0 6px rgba(139,92,246,.12), 0 34px 80px -18px rgba(124,92,246,.62); }
+  .popular { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--grad); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 99px; white-space: nowrap; box-shadow: 0 8px 18px -6px rgba(124,92,246,.7); }
+  .plan h3 { font-size: 18px; color: var(--ink); }
+  .plan .desc { font-size: 14px; color: var(--muted); margin-top: 4px; min-height: 45px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin-top: 18px; }
+  .price .amount { font-size: 48px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .price .per { font-size: 14px; color: var(--muted); }
+  .billed { font-size: 13px; color: var(--muted); min-height: 21px; margin-top: 4px; }
+  .plan .btn { width: 100%; margin: 22px 0 26px; }
+  .includes { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+  .checks { list-style: none; display: grid; gap: 11px; font-size: 14.5px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; }
+  .checks li::before {
+    content: ""; flex: 0 0 18px; height: 18px; margin-top: 3px; border-radius: 50%;
+    background: #EFEDFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%236D55EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.4l2.600 2.600L13 6.600'/%3E%3C/svg%3E") center / 18px no-repeat;
+  }
+
+  /* CTA + footer */
+  .cta-section { padding: 40px 0 104px; }
+  .cta {
+    position: relative; overflow: hidden; text-align: center; color: #fff;
+    border-radius: 32px; padding: 80px 28px;
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 52%, #9333EA 100%);
+    box-shadow: 0 40px 80px -30px rgba(109,40,217,.6);
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(420px 280px at 10% 0%, rgba(255,255,255,.20), transparent 70%),
+      radial-gradient(480px 320px at 95% 105%, rgba(240,171,252,.35), transparent 70%);
+  }
+  .cta > * { position: relative; }
+  .cta h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.15; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+  .cta p { max-width: 540px; margin: 16px auto 0; font-size: 17.5px; color: rgba(255,255,255,.9); text-wrap: balance; }
+  .cta .hero-ctas { margin-top: 34px; }
+  .cta .fine { font-size: 13.5px; margin-top: 18px; color: rgba(255,255,255,.8); }
+
+  footer { background: #fff; border-top: 1px solid var(--line); padding: 64px 0 32px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
+  .foot-grid p { font-size: 14px; max-width: 260px; margin-top: 14px; color: var(--muted); }
+  .foot-grid h4 { font-size: 13.5px; color: var(--ink); margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--muted); }
+  .foot-grid ul a:hover { color: var(--indigo); }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; font-size: 13.5px; color: var(--muted); }
+  .status { display: flex; align-items: center; gap: 8px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px #DCFCE7; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 20px);
+    background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; padding: 12px 18px; border-radius: 12px;
+    box-shadow: 0 18px 40px -12px rgba(15,23,42,.5); opacity: 0; visibility: hidden; width: max-content; max-width: calc(100% - 32px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  /* Responsive */
+  @media (max-width: 1140px) {
+    .badge-output { left: -10px; bottom: -46px; }
+    .badge-voice { right: -10px; }
+  }
+  @media (max-width: 980px) {
+    .nav-links, .nav-login { display: none; }
+    .menu-btn { display: grid; }
+    .mobile-menu.open { display: block; }
+    .window-body { grid-template-columns: 1fr; }
+    .sidebar { border-left: 0; border-top: 1px solid var(--line); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps.grid-3, .plans.grid-3, .quotes.grid-3 { grid-template-columns: minmax(0,1fr); max-width: 460px; margin-inline: auto; }
+    .steps { gap: 44px; }
+    .steps::before { display: none; }
+    .foot-grid { grid-template-columns: repeat(2, 1fr); }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 18px; }
+    .section { padding: 76px 0; }
+    .hero { padding-top: 52px; }
+    .hero h1 { font-size: clamp(31px, 9.2vw, 52px); }
+    .hero-ctas .btn { width: 100%; max-width: 340px; }
+    .grid-3 { grid-template-columns: minmax(0,1fr); }
+    .saved, .voice-chip, .toolbar { display: none; }
+    .window-bar { grid-template-columns: auto 1fr; }
+    .demo-tabs { justify-self: end; }
+    .demo-tab { padding: 5px 9px; font-size: 12px; }
+    .doc { padding: 22px 20px 12px; }
+    .doc-foot { padding: 14px 20px 0; }
+    .float-badge { padding: 8px 12px 8px 8px; gap: 8px; border-radius: 13px; }
+    .float-badge .ico { width: 30px; height: 30px; border-radius: 8px; }
+    .float-badge strong { font-size: 13px; }
+    .float-badge small { font-size: 10.5px; }
+    .badge-voice { top: -42px; right: -4px; }
+    .badge-output { left: -4px; bottom: -34px; }
+    .logo-row { justify-content: center; }
+    .logos { padding-top: 64px; }
+    .nav-actions { gap: 10px; }
+    .nav-actions .btn { padding: 10px 12px; font-size: 13px; }
+    .cta { padding: 56px 20px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8-.9-4.9-3.1-7.1-8-8 4.900-.9 7.100-3.100 8-8z"/><path d="M19 2c.3 1.7 1.100 2.500 2.800 2.800-1.700.3-2.500 1.100-2.800 2.800-.3-1.700-1.100-2.500-2.800-2.800C17.900 4.500 18.700 3.700 19 2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.100 5.600.8-4.050 3.950.95 5.600L10 14.600l-5 2.650.95-5.600L1.900 7.700l5.600-.8z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Quillmind home">
+      <span class="logo-mark"><svg width="20" height="20" color="#fff"><use href="#i-spark"/></svg></span>
+      Quillmind
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="nav-login" data-toast="Sign-in opens here once the app is connected.">Log in</a>
+      <a href="#pricing" class="btn btn-primary">Get started free</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#" data-toast="Sign-in opens here once the app is connected.">Log in</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <a href="#features" class="announce">✨ New: Quillmind 2.0 with Brand Voice <span aria-hidden="true">→</span></a>
+      <h1>Write better content, <span class="grad-text">10x faster</span> with AI</h1>
+      <p class="hero-sub">Quillmind is the AI writing partner for marketing and content teams. Go from brief to polished, on-brand draft in minutes, then ship it everywhere your audience reads.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary btn-lg">Start writing for free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn-secondary btn-lg" id="watchDemo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.500l6 3.500-6 3.500z" fill="#6366F1"/></svg>
+          Watch demo
+        </button>
+      </div>
+      <p class="hero-note">No credit card required · Free plan includes 10,000 words/month</p>
+
+      <!-- Product mockup -->
+      <div class="mockup-wrap" id="demo">
+        <div class="window">
+          <div class="window-bar">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="demo-tabs" role="tablist" aria-label="Demo document type">
+              <button class="demo-tab" role="tab" aria-selected="true" data-doc="blog">Blog post</button>
+              <button class="demo-tab" role="tab" aria-selected="false" data-doc="email">Email</button>
+              <button class="demo-tab" role="tab" aria-selected="false" data-doc="social">Social</button>
+            </div>
+            <div class="saved"><i></i> All changes saved</div>
+          </div>
+          <div class="window-body">
+            <div class="editor">
+              <div class="toolbar" aria-hidden="true">
+                <b>B</b><em>I</em><u>U</u><span class="sep"></span><span class="t">H1</span><span class="t">H2</span><span class="t">“ ”</span>
+                <span class="voice-chip"><svg width="12" height="12"><use href="#i-spark"/></svg> Brand Voice: Confident &amp; friendly</span>
+              </div>
+              <article class="doc" id="doc" aria-live="polite">
+                <div class="doc-meta">Blog draft · Q3 content calendar</div>
+                <h3>How lean content teams publish more without burning out</h3>
+                <p><span class="mark" data-mark="0">In today's world, there are a lot of teams that are struggling to keep up with content.</span> The calendar fills up, reviews stack up, and the best ideas wait in a backlog nobody opens.</p>
+                <p>The fix is a better system. Start with one strong brief, <span class="mark" data-mark="1">and then it can be turned into many different things by your team.</span></p>
+                <p><span class="mark" data-mark="2">This helps you save time.</span><span class="caret" aria-hidden="true"></span></p>
+              </article>
+              <div class="doc-foot">
+                <span><strong id="words">842</strong> words</span>
+                <span><strong>4 min</strong> read</span>
+                <span>Readability <strong id="grade">Grade 9</strong></span>
+              </div>
+            </div>
+            <aside class="sidebar" aria-label="AI Suggestions">
+              <div class="side-head">
+                <span class="side-title"><svg width="17" height="17"><use href="#i-spark"/></svg> AI Suggestions</span>
+                <span class="count" id="count">3</span>
+              </div>
+              <div class="score">
+                <div class="score-row"><span>Content score</span><span id="scoreText">72 / 100</span></div>
+                <div class="bar"><i id="scoreBar" style="width:72%"></i></div>
+              </div>
+              <div id="suggestions" style="display:grid;gap:12px">
+                <button class="suggestion" data-i="0"><span class="tag">Stronger hook</span><span class="text">“Most content teams don't have an ideas problem. They have a throughput problem.”</span><span class="apply">Apply suggestion →</span></button>
+                <button class="suggestion" data-i="1"><span class="tag">Active voice</span><span class="text">“and your team can turn it into a week of content.”</span><span class="apply">Apply suggestion →</span></button>
+                <button class="suggestion" data-i="2"><span class="tag">Be specific</span><span class="text">“One brief becomes a blog, an email and five social posts.”</span><span class="apply">Apply suggestion →</span></button>
+              </div>
+              <button class="reset" id="reset">Reset demo</button>
+            </aside>
+          </div>
+        </div>
+
+        <div class="float-badge badge-voice">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>
+          <span><strong>Brand Voice: 99% Match</strong><small>On-tone across every draft</small></span>
+        </div>
+        <div class="float-badge badge-output">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+          <span><strong>+3.4x Output</strong><small>vs. last quarter</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo bar -->
+  <section class="logos" aria-label="Customers">
+    <div class="container">
+      <p>Trusted by innovative teams at</p>
+      <div class="logo-row">
+        <span class="wordmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 18H2z"/></svg>Vertexa</span>
+        <span class="wordmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Lumenly</span>
+        <span class="wordmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="4.500"/><rect x="2" y="13" width="9" height="9" rx="4.500"/><rect x="13" y="13" width="9" height="9" rx="2"/></svg>Gridwell</span>
+        <span class="wordmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 8c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0"/></svg>Tidepool</span>
+        <span class="wordmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500l9.100 5.250v10.500L12 22.500l-9.100-5.250V6.750zm0 6.500a4 4 0 100 8 4 4 0 000-8z" fill-rule="evenodd"/></svg>Hexalane</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Features</span>
+        <h2>Supercharge your content workflow</h2>
+        <p>Everything your team needs to plan, draft, refine and publish, in one calm workspace that learns how you sound.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
+          <h3>Brand Voice</h3>
+          <p>Upload a few of your best pieces and Quillmind picks up your tone, vocabulary and style rules, then applies them to every draft.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Instant first drafts</h3>
+          <p>Turn a short brief into a structured blog post, landing page or email sequence in under a minute. No more blank pages.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.500 3.500a2.100 2.100 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+          <h3>Smart editing</h3>
+          <p>Inline suggestions tighten clarity, sharpen hooks and fix passive voice while you write. Accept each one with a click.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8.500 12.500l2-2 1.500 1.500 2.500-3"/></svg></div>
+          <h3>SEO insights</h3>
+          <p>See target keywords, search intent and content gaps beside your draft, with a live score that updates as you edit.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M21 7H8a5 5 0 00-5 5M7 21l-4-4 4-4M3 17h13a5 5 0 005-5"/></svg></div>
+          <h3>One-click repurposing</h3>
+          <p>Transform a single long-form piece into social threads, newsletter blurbs and ad copy, each shaped for its channel.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M16 4.800a3.500 3.500 0 010 6.400M18 14.200a6.500 6.500 0 013.500 5.800"/></svg></div>
+          <h3>Team collaboration</h3>
+          <p>Comment, assign and approve in real time. Shared briefs and templates keep writers, editors and marketers in step.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">How it works</span>
+        <h2>From blank page to published in three steps</h2>
+        <p>Set it up once in an afternoon. Your whole team benefits from the first draft onwards.</p>
+      </div>
+      <ol class="steps grid-3">
+        <li class="step">
+          <div class="num">1</div>
+          <h3>Teach it your voice</h3>
+          <p>Add your style guide and a few favourite articles. Quillmind builds a voice profile your whole team can share.</p>
+        </li>
+        <li class="step">
+          <div class="num">2</div>
+          <h3>Brief and generate</h3>
+          <p>Describe the audience, goal and key points. Get a structured, on-brand draft you can shape right away.</p>
+        </li>
+        <li class="step">
+          <div class="num">3</div>
+          <h3>Refine and publish</h3>
+          <p>Polish with AI suggestions, collect approvals, then export to your CMS, email tool or social scheduler.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Testimonials</span>
+        <h2>Built for modern teams</h2>
+        <p>Trusted by 10,000+ teams who would rather spend their time on ideas than on rewrites.</p>
+      </div>
+      <div class="quotes grid-3">
+        <figure class="card quote">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg></div>
+          <blockquote>“We went from four blog posts a month to fourteen with the same three writers. The drafts sound like us, which I honestly did not expect.”</blockquote>
+          <figcaption class="person"><span class="avatar" aria-hidden="true">PN</span><span><strong>Priya Nair</strong><span class="role">Head of Content, Vertexa</span></span></figcaption>
+        </figure>
+        <figure class="card quote">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg></div>
+          <blockquote>“Brand Voice ended our endless tone debates. New hires write on-brand copy in their first week, and my review queue is half the size.”</blockquote>
+          <figcaption class="person"><span class="avatar a2" aria-hidden="true">MR</span><span><strong>Marcus Reed</strong><span class="role">VP Marketing, Lumenly</span></span></figcaption>
+        </figure>
+        <figure class="card quote">
+          <div class="stars" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg><svg width="18" height="18"><use href="#i-star"/></svg></div>
+          <blockquote>“Repurposing used to eat our Fridays. Now one webinar turns into a week of posts and emails before lunch.”</blockquote>
+          <figcaption class="person"><span class="avatar a3" aria-hidden="true">SO</span><span><strong>Sofia Okafor</strong><span class="role">Content Lead, Tidepool</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Pricing</span>
+        <h2>Simple pricing that grows with you</h2>
+        <p>Start free. Upgrade when your team is ready for more words, more voices and more control.</p>
+      </div>
+      <div class="billing">
+        <span class="opt active" id="optMonthly">Monthly</span>
+        <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Annual billing"></button>
+        <span class="opt" id="optAnnual">Annual</span>
+        <span class="save">Save 20%</span>
+      </div>
+      <div class="plans grid-3">
+        <article class="card plan">
+          <h3>Starter</h3>
+          <p class="desc">For individuals trying out AI-assisted writing.</p>
+          <div class="price"><span class="amount">$0</span><span class="per">/ month</span></div>
+          <p class="billed">Free forever</p>
+          <a href="#" class="btn btn-secondary" data-toast="Free signup opens here once the app is connected.">Get started free</a>
+          <p class="includes">What's included</p>
+          <ul class="checks">
+            <li>10,000 words per month</li>
+            <li>1 user seat</li>
+            <li>1 Brand Voice profile</li>
+            <li>Core editing suggestions</li>
+            <li>Community support</li>
+          </ul>
+        </article>
+        <article class="card plan featured">
+          <span class="popular">Most Popular</span>
+          <h3>Pro</h3>
+          <p class="desc">For content teams shipping every week.</p>
+          <div class="price"><span class="amount" data-monthly="$29" data-annual="$23">$29</span><span class="per">/ seat / month</span></div>
+          <p class="billed" data-monthly="Billed monthly" data-annual="$276 per seat, billed yearly">Billed monthly</p>
+          <a href="#" class="btn btn-primary" data-toast="Your 14-day Pro trial starts here once checkout is connected.">Start 14-day free trial</a>
+          <p class="includes">Everything in Starter, plus</p>
+          <ul class="checks">
+            <li>Unlimited words</li>
+            <li>Up to 20 seats</li>
+            <li>5 Brand Voice profiles</li>
+            <li>SEO insights and repurposing</li>
+            <li>Priority support</li>
+          </ul>
+        </article>
+        <article class="card plan">
+          <h3>Enterprise</h3>
+          <p class="desc">For organisations with security and scale needs.</p>
+          <div class="price"><span class="amount">Custom</span></div>
+          <p class="billed" data-monthly="Tailored to your team" data-annual="Annual agreement with volume pricing">Tailored to your team</p>
+          <a href="#" class="btn btn-secondary" data-toast="The sales contact form opens here once it is connected.">Contact sales</a>
+          <p class="includes">Everything in Pro, plus</p>
+          <ul class="checks">
+            <li>Unlimited seats and voices</li>
+            <li>SSO and SCIM provisioning</li>
+            <li>Custom approval workflows</li>
+            <li>API access</li>
+            <li>Dedicated success manager</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta">
+        <h2>Your next great draft is minutes away</h2>
+        <p>Join 10,000+ teams using Quillmind to write better content and publish it sooner.</p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn btn-white btn-lg">Start writing for free</a>
+          <a href="#" class="btn btn-ghost-light btn-lg" data-toast="The sales contact form opens here once it is connected.">Talk to sales</a>
+        </div>
+        <p class="fine">No credit card required · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="logo-mark"><svg width="20" height="20" color="#fff"><use href="#i-spark"/></svg></span>Quillmind</a>
+        <p>The AI writing partner for modern marketing and content teams.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#demo">Live demo</a></li></ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul><li><a href="#" data-toast="Blog coming soon.">Blog</a></li><li><a href="#" data-toast="Guides coming soon.">Writing guides</a></li><li><a href="#" data-toast="Help center coming soon.">Help center</a></li><li><a href="#" data-toast="Changelog coming soon.">Changelog</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#" data-toast="About page coming soon.">About</a></li><li><a href="#" data-toast="Careers page coming soon.">Careers</a></li><li><a href="#testimonials">Customers</a></li><li><a href="#" data-toast="Contact page coming soon.">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="#" data-toast="Privacy policy coming soon.">Privacy</a></li><li><a href="#" data-toast="Terms coming soon.">Terms</a></li><li><a href="#" data-toast="Security page coming soon.">Security</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Quillmind, Inc. All rights reserved.</span>
+      <span class="status"><i></i> All systems operational</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* Navbar shadow + mobile menu */
+  var nav = $('#nav'), menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  addEventListener('scroll', function () { nav.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+  /* Toast for destinations that don't exist yet */
+  var toast = $('#toast'), toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  }
+  $$('[data-toast]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); showToast(el.dataset.toast); });
+  });
+
+  /* Interactive editor demo */
+  var docs = {
+    blog: {
+      meta: 'Blog draft · Q3 content calendar',
+      title: 'How lean content teams publish more without burning out',
+      body: [
+        '{0} The calendar fills up, reviews stack up, and the best ideas wait in a backlog nobody opens.',
+        'The fix is a better system. Start with one strong brief, {1}',
+        '{2}'
+      ],
+      words: 842, grade: ['Grade 9', 'Grade 7'], score: 72,
+      edits: [
+        ['Stronger hook', "In today's world, there are a lot of teams that are struggling to keep up with content.", "Most content teams don't have an ideas problem. They have a throughput problem."],
+        ['Active voice', 'and then it can be turned into many different things by your team.', 'and your team can turn it into a week of content.'],
+        ['Be specific', 'This helps you save time.', 'One brief becomes a blog, an email and five social posts.']
+      ]
+    },
+    email: {
+      meta: 'Email · Product launch sequence 1 of 3',
+      title: 'Subject: Your drafts, now in your voice',
+      body: [
+        'Hi Jordan, {0}',
+        'Brand Voice learns from your best writing, so every new draft starts on-tone. {1}',
+        '{2}'
+      ],
+      words: 126, grade: ['Grade 8', 'Grade 6'], score: 68,
+      edits: [
+        ['Warmer opening', 'I am writing to inform you about a new update.', 'we built something we think your editors will love.'],
+        ['Cut the filler', 'It is basically something that can really help with consistency.', 'That means fewer rewrites and faster approvals.'],
+        ['Clearer CTA', 'Click here if you want to maybe learn more.', 'Try Brand Voice on your next draft today.']
+      ]
+    },
+    social: {
+      meta: 'LinkedIn post · Repurposed from blog',
+      title: 'One brief, a full week of content',
+      body: [
+        '{0}',
+        'We started with a single brief on Monday. {1}',
+        '{2}'
+      ],
+      words: 64, grade: ['Grade 7', 'Grade 5'], score: 75,
+      edits: [
+        ['Scroll-stopping hook', 'We have some thoughts about content that we wanted to share.', 'We stopped writing every post from scratch.'],
+        ['Add proof', 'Lots of content was made from it.', 'By Friday it was a blog, an email and five posts.'],
+        ['Invite replies', 'Let us know.', 'What would your team do with an extra day each week?']
+      ]
+    }
+  };
+  var current = 'blog';
+  var applied = { blog: [], email: [], social: [] };
+  var docEl = $('#doc'), list = $('#suggestions');
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render() {
+    var d = docs[current], done = applied[current];
+
+    docEl.textContent = '';
+    docEl.appendChild(el('div', 'doc-meta', d.meta));
+    docEl.appendChild(el('h3', '', d.title));
+    d.body.forEach(function (template, p) {
+      var para = el('p');
+      template.split(/(\{\d\})/).forEach(function (part) {
+        var match = part.match(/^\{(\d)\}$/);
+        if (!match) { para.appendChild(document.createTextNode(part)); return; }
+        var i = +match[1];
+        var span = el('span', 'mark' + (done[i] ? ' applied' : ''), d.edits[i][done[i] ? 2 : 1]);
+        span.dataset.mark = i;
+        para.appendChild(span);
+      });
+      if (p === d.body.length - 1) para.appendChild(el('span', 'caret'));
+      docEl.appendChild(para);
+    });
+
+    list.textContent = '';
+    d.edits.forEach(function (edit, i) {
+      var button = el('button', 'suggestion' + (done[i] ? ' done' : ''));
+      button.dataset.i = i;
+      button.appendChild(el('span', 'tag', edit[0]));
+      button.appendChild(el('span', 'text', '“' + edit[2] + '”'));
+      button.appendChild(el('span', 'apply', done[i] ? '✓ Applied' : 'Apply suggestion →'));
+      list.appendChild(button);
+    });
+
+    var n = done.filter(Boolean).length;
+    var score = d.score + n * 8;
+    $('#count').textContent = d.edits.length - n;
+    $('#scoreText').textContent = score + ' / 100';
+    $('#scoreBar').style.width = score + '%';
+    $('#grade').textContent = d.grade[n === d.edits.length ? 1 : 0];
+    var delta = d.edits.reduce(function (sum, edit, i) {
+      return sum + (done[i] ? edit[2].split(' ').length - edit[1].split(' ').length : 0);
+    }, 0);
+    $('#words').textContent = d.words + delta;
+  }
+
+  function selectTab(name) {
+    current = name;
+    $$('.demo-tab').forEach(function (tab) { tab.setAttribute('aria-selected', tab.dataset.doc === name); });
+    render();
+  }
+
+  var demoTimers = [];
+  function stopDemo() { demoTimers.forEach(clearTimeout); demoTimers = []; }
+
+  $$('.demo-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { stopDemo(); selectTab(tab.dataset.doc); });
+  });
+
+  list.addEventListener('click', function (e) {
+    var button = e.target.closest('.suggestion');
+    if (!button) return;
+    stopDemo();
+    applied[current][+button.dataset.i] = true;
+    render();
+  });
+
+  function highlight(e, on) {
+    var button = e.target.closest('.suggestion');
+    if (!button) return;
+    var mark = docEl.querySelector('[data-mark="' + button.dataset.i + '"]');
+    if (mark) mark.classList.toggle('focus', on);
+  }
+  list.addEventListener('mouseover', function (e) { highlight(e, true); });
+  list.addEventListener('mouseout', function (e) { highlight(e, false); });
+  list.addEventListener('focusin', function (e) { highlight(e, true); });
+  list.addEventListener('focusout', function (e) { highlight(e, false); });
+
+  $('#reset').addEventListener('click', function () { stopDemo(); applied[current] = []; render(); });
+
+  /* "Watch demo" plays the three edits in the product window */
+  $('#watchDemo').addEventListener('click', function () {
+    stopDemo();
+    applied.blog = [];
+    selectTab('blog');
+    $('#demo').scrollIntoView({ block: 'start' });
+    showToast('Playing demo: watch Quillmind polish this draft.');
+    [0, 1, 2].forEach(function (i) {
+      demoTimers.push(setTimeout(function () { applied.blog[i] = true; render(); }, 1400 + i * 1200));
+    });
+  });
+
+  render();
+
+  /* Monthly / annual pricing */
+  var billingSwitch = $('#billingSwitch');
+  function setAnnual(annual) {
+    billingSwitch.setAttribute('aria-checked', annual);
+    $('#optMonthly').classList.toggle('active', !annual);
+    $('#optAnnual').classList.toggle('active', annual);
+    $$('[data-monthly]').forEach(function (node) {
+      node.textContent = annual ? node.dataset.annual : node.dataset.monthly;
+    });
+  }
+  billingSwitch.addEventListener('click', function () { setAnnual(billingSwitch.getAttribute('aria-checked') !== 'true'); });
+  $('#optMonthly').addEventListener('click', function () { setAnnual(false); });
+  $('#optAnnual').addEventListener('click', function () { setAnnual(true); });
+})();
+</script>
+</body>
+</html>
